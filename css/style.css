@@ -106,12 +106,20 @@
   padding: 0;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--bg-page);
   color: var(--text-primary);
   line-height: 1.5;
+  min-height: 100vh;
   min-height: 100dvh;
+  overscroll-behavior: none;
   transition: background-color 0.25s ease, color 0.25s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -226,7 +234,7 @@ body {
   font-size: 0.825rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
   min-height: 38px;
 }
 
@@ -413,7 +421,7 @@ body {
   min-width: 0;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
 }
 
 .chip-spark {
@@ -458,7 +466,7 @@ body {
   flex-shrink: 0;
   line-height: 1;
   border-radius: 8px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -540,7 +548,7 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
   min-height: 42px;
   border: none;
 }
@@ -678,7 +686,7 @@ body {
   padding: 4px 10px;
   border-radius: var(--radius-full);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
   white-space: nowrap !important;
 }
 
@@ -764,7 +772,7 @@ body {
   border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
   user-select: none;
 }
 
@@ -853,7 +861,7 @@ body {
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .nature-input-currency:focus {
@@ -932,7 +940,7 @@ body {
   padding: 4px 10px;
   border-radius: var(--radius-full);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
 }
 
 .cycle-tab.active {
@@ -959,7 +967,7 @@ body {
   font-size: 0.825rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
   min-height: 36px;
   text-align: center;
 }
@@ -1366,7 +1374,7 @@ body {
   border: 1.5px solid var(--border-subtle);
   background: var(--bg-surface-elevated);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
   min-width: 0;
   gap: 8px;
 }
@@ -1530,7 +1538,7 @@ body {
   box-shadow: var(--shadow-lg);
   opacity: 0;
   pointer-events: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 3000;
   white-space: nowrap;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1722,5 +1730,222 @@ body {
   .hero-save-icon-btn svg {
     width: 22px;
     height: 22px;
+  }
+}
+
+/* ==========================================================================
+   Apple + Mobile-Native Polish Layer (apple-mobile-polish)
+   ========================================================================== */
+@media screen {
+  :root {
+    --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring-soft: cubic-bezier(0.16, 1, 0.3, 1);
+    --press-scale: 0.97;
+  }
+
+  /* 2. Control touch hygiene */
+  button,
+  a,
+  [role="button"],
+  .tool-btn,
+  .hero-save-icon-btn,
+  .action-btn-nature,
+  .toggle-card-btn,
+  .nature-rank-trigger,
+  .mode-btn,
+  .quick-pct-btn,
+  .preset-btn,
+  .rank-option-item,
+  .modal-close-btn {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* 3. Zero-latency tactile press feedback */
+  button:not(:disabled):active,
+  [role="button"]:active,
+  .tool-btn:active,
+  .action-btn-nature:active,
+  .toggle-card-btn:active,
+  .nature-rank-trigger:active,
+  .mode-btn:active,
+  .quick-pct-btn:active,
+  .preset-btn:active,
+  .rank-option-item:active,
+  .modal-close-btn:active {
+    transform: scale(var(--press-scale));
+    transition-duration: 80ms;
+  }
+
+  /* 4. Capability-gated hover (eliminate sticky hover on touchscreens) */
+  @media (hover: none) {
+    .tool-btn:hover,
+    .install-btn:hover,
+    .hero-save-icon-btn:hover,
+    .action-btn-nature.primary:hover,
+    .action-btn-nature.secondary:hover,
+    .nature-card:hover,
+    .nature-rank-trigger:hover,
+    .modal-close-btn:hover {
+      transform: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tool-btn,
+    .action-btn-nature,
+    .nature-rank-trigger,
+    .quick-pct-btn,
+    .rank-option-item {
+      transition-timing-function: var(--ease-apple);
+    }
+  }
+
+  /* 5. Optical typography & tabular numbers */
+  .brand-heading,
+  .hero-grand-number {
+    letter-spacing: -0.02em;
+  }
+
+  .hero-grand-number,
+  .mini-value,
+  .hero-increment-chip,
+  .percent-tag,
+  .ledger-value,
+  .nature-input-currency,
+  .criteria-table td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 6. Translucent Apple materials & safe-area insets */
+  .app-container {
+    padding-top: max(20px, env(safe-area-inset-top, 20px));
+  }
+
+  .nature-toast {
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  .nature-modal-card {
+    max-height: min(90vh, 90dvh);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    box-shadow:
+      0 24px 48px -12px rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    animation: appleMaterialize 0.24s var(--ease-spring-soft);
+  }
+
+  .modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: color-mix(in srgb, var(--bg-surface-elevated) 84%, transparent);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .modal-body,
+  .criteria-table-wrap {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (max-width: 768px) {
+    .rank-sheet-card {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  }
+
+  @keyframes appleMaterialize {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* 7. iOS input auto-zoom guard */
+  @media (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+
+    .nature-input-currency {
+      font-size: 1.25rem !important;
+    }
+  }
+
+  /* 8. Overflow hardening (break-ui) */
+  .nature-rank-trigger .rank-trigger-left,
+  .rank-title-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ledger-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ledger-value,
+  .mini-value,
+  .rank-allowance-tag {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* 9. Accessibility media queries */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    button:not(:disabled):active,
+    [role="button"]:active,
+    .hero-save-icon-btn:active {
+      transform: none !important;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .modal-header,
+    .nature-toast,
+    .hero-increment-chip {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .modal-header {
+      background: var(--bg-surface-elevated);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .nature-card,
+    .nature-rank-trigger,
+    .nature-input-currency,
+    .nature-modal-card,
+    .tool-btn {
+      border-width: 2px;
+      border-color: var(--text-muted);
+    }
   }
 }

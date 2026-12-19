@@ -1,5 +1,5 @@
 // Service Worker สำหรับธาราคำนวณ (PWA Standalone & Safe Network-First)
-const CACHE_NAME = 'tara-salary-v3';
+const CACHE_NAME = 'tara-salary-v4';
 
 self.addEventListener('install', (event) => {
   // บังคับ activate ทันที เพื่อแทนที่ service worker เดิมที่ค้างแคช
